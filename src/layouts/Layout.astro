@@ -1,0 +1,88 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = "Lila Huang | AI 产品经理", 
+  description = "探索 AI 与产品的交汇点，记录成长与思考的数字花园" 
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="min-h-screen bg-[#FDFCF8]">
+    <slot />
+  </body>
+</html>
+
+<style>
+  @import "tailwindcss";
+
+  @theme {
+    --color-bg: #FDFCF8;
+    --color-bg-warm: #F5F3EE;
+    --color-primary: #8FA895;
+    --color-primary-light: #A8C4AD;
+    --color-accent: #D4845F;
+    --color-accent-light: #E8A88A;
+    --color-text: #2D2D2D;
+    --color-text-muted: #6B6B6B;
+    --color-border: #E8E4DC;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--color-text);
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 500;
+  }
+
+  .garden-card {
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    background: white;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .garden-card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .tag-primary {
+    background: var(--color-primary-light);
+    color: var(--color-text);
+  }
+
+  .tag-accent {
+    background: var(--color-accent);
+    color: white;
+  }
+</style>

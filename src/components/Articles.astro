@@ -1,0 +1,80 @@
+---
+// 文章列表组件
+const articles = [
+  {
+    title: "从 0 到 1：我的 AI 产品入门之路",
+    excerpt: "分享从文学背景转型 AI 产品的学习路径、踩过的坑，以及给同样跨界者的建议。",
+    date: "2024-12-15",
+    category: "职场经验",
+    readTime: "8 分钟"
+  },
+  {
+    title: "ChatGPT 之后：我如何用 AI 重构工作流",
+    excerpt: "不只是用 AI 写文案，而是重新设计整个工作流程。包含具体场景和工具推荐。",
+    date: "2024-11-28",
+    category: "AI 实验",
+    readTime: "12 分钟"
+  },
+  {
+    title: "GPA 3.2 到 3.8：一个文科生的自救指南",
+    excerpt: "学习方法论复盘，如何在大学后期逆袭，以及成绩之外更重要的东西。",
+    date: "2024-10-10",
+    category: "成长记录",
+    readTime: "10 分钟"
+  }
+];
+---
+
+<section class="py-16 md:py-20">
+  <!-- 标题 -->
+  <div class="text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-semibold text-[#2D2D2D] mb-4">文字花园</h2>
+    <p class="text-[#6B6B6B] max-w-xl mx-auto">
+      思考、记录、分享，让知识自然生长
+    </p>
+  </div>
+
+  <!-- 文章列表 -->
+  <div class="space-y-6">
+    {articles.map((article) => (
+      <article class="garden-card group cursor-pointer">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex-1">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="tag tag-primary text-xs">{article.category}</span>
+              <span class="text-xs text-[#6B6B6B]">{article.date}</span>
+              <span class="text-xs text-[#6B6B6B]">· {article.readTime}</span>
+            </div>
+            
+            <h3 class="text-xl font-semibold text-[#2D2D2D] mb-2 group-hover:text-[#D4845F] transition-colors">
+              {article.title}
+            </h3>
+            
+            <p class="text-[#6B6B6B] leading-relaxed">
+              {article.excerpt}
+            </p>
+          </div>
+          
+          <div class="flex items-center text-[#8FA895] group-hover:text-[#D4845F] transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <!-- 查看更多 -->
+  <div class="text-center mt-10">
+    <a 
+      href="#" 
+      class="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-[#8FA895] text-white hover:bg-[#7A9680] transition-colors"
+    >
+      <span>查看全部文章</span>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+      </svg>
+    </a>
+  </div>
+</section>
